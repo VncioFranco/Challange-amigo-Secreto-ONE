@@ -1,13 +1,13 @@
 let amigos = [];
 
-function limparCampo(){
-    amigos = document.querySelector('input')
-    amigos.value= '';
+function limparCampo() {
+    input = document.querySelector('input')
+    input.value = '';
 }
 
-function adicionarAmigo(){
-    let input = document.getElementById('amigo');
-    let nome = input.value.trim();
+function adicionarAmigo() {
+   const input = document.getElementById('amigo');
+    const nome = input.value.trim();
 
     if (!nome) {
         alert("Digite um nome válido!")
@@ -16,14 +16,24 @@ function adicionarAmigo(){
     }
 
     amigos.push(nome);
-
-    limparCampo();
-
-}
-
-function listaAmigos(){
-    amigos = document.getElementById('listaAmigos');
-    amigos.innerHTML
+    atualizarAmigos()
+    limparCampo()
+    
 
 }
+
+function atualizarAmigos() {
+    let mostra = document.getElementById("listaAmigos");
+    mostra.innerHTML = ""
+    
+    amigos.forEach(amigo => {
+        const li = document.createElement("li");
+        li.textContent = amigo;
+        mostra.appendChild(li);
+    })
+    }
+
+
+
+
 
